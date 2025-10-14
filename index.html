@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUROTRIP 2026 - Calendario de Ahorro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .goal {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-top: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .progress-section {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .calendar-section {
+            padding: 40px;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .month-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .month-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .month-card.completed {
+            border-color: #4caf50;
+            background: #f1f8f4;
+        }
+
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .month-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .checkbox {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .month-amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .month-note {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            min-height: 40px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-top: 3px solid #667eea;
+        }
+
+        .input-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .motivation {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 EUROTRIP 2026 ✈️</h1>
+            <div class="goal">Meta: $10,000,000</div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-container">
+                <h2 style="margin-bottom: 20px; color: #333;">📊 Progreso General</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar">0%</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Ahorrado</h3>
+                        <div class="value" id="totalSaved">$0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Meta</h3>
+                        <div class="value">$10,000,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Restante</h3>
+                        <div class="value" id="remaining">$10,000,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Meses Completados</h3>
+                        <div class="value" id="monthsCompleted">0/13</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="calendar-section">
+            <h2 style="margin-bottom: 20px; color: #333;">📅 Calendario Mensual</h2>
+            <div class="months-grid" id="monthsGrid"></div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-container">
+                <h2 style="margin-bottom: 20px; color: #333;">💰 Registrar Ahorro</h2>
+                <div class="input-group">
+                    <label>Monto ahorrado:</label>
+                    <input type="number" id="amountInput" placeholder="Ingresa el monto">
+                </div>
+                <button onclick="addSavings()">Agregar Ahorro</button>
+            </div>
+
+            <div class="motivation" id="motivationText">
+                ¡Empezamos con TODA el año! TÚ PUEDES!!!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const months = [
+            { name: 'ENERO', goal: 400000, note: 'Empezamos con TODA el año. TU PUEDES!!!' },
+            { name: 'FEBRERO', goal: 800000, note: 'APROVECHA TU PRIMA AHORRA MAS' },
+            { name: 'MARZO', goal: 700000, note: '' },
+            { name: 'ABRIL', goal: 1200000, note: 'VAMOS BIEN BRAYAN TU PUEDES SIGUE ADELANTE' },
+            { name: 'MAYO', goal: 500000, note: '' },
+            { name: 'JUNIO', goal: 800000, note: '' },
+            { name: 'JULIO', goal: 600000, note: '' },
+            { name: 'AGOSTO', goal: 1000000, note: '' },
+            { name: 'SEPTIEMBRE', goal: 500000, note: '' },
+            { name: 'OCTUBRE', goal: 600000, note: '' },
+            { name: 'NOVIEMBRE', goal: 600000, note: '' },
+            { name: 'DICIEMBRE', goal: 1000000, note: 'UN AÑO DE MUCHOS RETOS PERO SE LOGRO BRAYAN ERES EL MEJOR' },
+            { name: 'PRÉSTAMO', goal: 2000000, note: 'Préstamo para completar la meta' }
+        ];
+
+        let savedData = {};
+        let currentSavings = 0;
+
+        function formatMoney(amount) {
+            return '$' + amount.toLocaleString('es-CO');
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('eurotrip2026');
+            if (saved) {
+                savedData = JSON.parse(saved);
+                currentSavings = Object.values(savedData).reduce((a, b) => a + (b.saved || 0), 0);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('eurotrip2026', JSON.stringify(savedData));
+        }
+
+        function renderMonths() {
+            const grid = document.getElementById('monthsGrid');
+            grid.innerHTML = '';
+
+            months.forEach((month, index) => {
+                const saved = savedData[index]?.saved || 0;
+                const completed = savedData[index]?.completed || false;
+
+                const card = document.createElement('div');
+                card.className = 'month-card' + (completed ? ' completed' : '');
+                card.innerHTML = `
+                    <div class="month-header">
+                        <div class="month-name">${month.name}</div>
+                        <input type="checkbox" class="checkbox" ${completed ? 'checked' : ''} 
+                               onchange="toggleMonth(${index})">
+                    </div>
+                    <div class="month-amount">${formatMoney(month.goal)}</div>
+                    <div style="color: #4caf50; font-weight: bold; margin: 10px 0;">
+                        Ahorrado: ${formatMoney(saved)}
+                    </div>
+                    <div class="month-note">${month.note}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleMonth(index) {
+            if (!savedData[index]) {
+                savedData[index] = { saved: 0, completed: false };
+            }
+            savedData[index].completed = !savedData[index].completed;
+            
+            if (savedData[index].completed && savedData[index].saved === 0) {
+                savedData[index].saved = months[index].goal;
+                currentSavings += months[index].goal;
+            } else if (!savedData[index].completed && savedData[index].saved === months[index].goal) {
+                currentSavings -= months[index].goal;
+                savedData[index].saved = 0;
+            }
+
+            saveData();
+            renderAll();
+        }
+
+        function updateProgress() {
+            const goal = 10000000;
+            const percentage = Math.min((currentSavings / goal) * 100, 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage.toFixed(1) + '%';
+            document.getElementById('totalSaved').textContent = formatMoney(currentSavings);
+            document.getElementById('remaining').textContent = formatMoney(Math.max(goal - currentSavings, 0));
+            
+            const completedMonths = Object.values(savedData).filter(m => m.completed).length;
+            document.getElementById('monthsCompleted').textContent = completedMonths + '/13';
+
+            updateMotivation(percentage);
+        }
+
+        function updateMotivation(percentage) {
+            const motivationEl = document.getElementById('motivationText');
+            if (percentage >= 100) {
+                motivationEl.textContent = '🎉 ¡META CUMPLIDA! ¡EUROTRIP 2026 AQUÍ VAMOS! 🎉';
+            } else if (percentage >= 75) {
+                motivationEl.textContent = '🔥 ¡CASI LO LOGRAS! ¡SIGUE ASÍ BRAYAN! 🔥';
+            } else if (percentage >= 50) {
+                motivationEl.textContent = '💪 ¡VAS A LA MITAD! ¡NO TE RINDAS! 💪';
+            } else if (percentage >= 25) {
+                motivationEl.textContent = '⭐ ¡EXCELENTE INICIO! ¡SIGUE ADELANTE! ⭐';
+            } else {
+                motivationEl.textContent = '🚀 ¡EMPEZAMOS CON TODA! ¡TÚ PUEDES! 🚀';
+            }
+        }
+
+        function addSavings() {
+            const input = document.getElementById('amountInput');
+            const amount = parseInt(input.value);
+            
+            if (amount && amount > 0) {
+                currentSavings += amount;
+                
+                // Distribuir el ahorro en los meses pendientes
+                for (let i = 0; i < months.length; i++) {
+                    if (!savedData[i]) {
+                        savedData[i] = { saved: 0, completed: false };
+                    }
+                    if (!savedData[i].completed) {
+                        const remaining = months[i].goal - savedData[i].saved;
+                        const toAdd = Math.min(amount, remaining);
+                        savedData[i].saved += toAdd;
+                        
+                        if (savedData[i].saved >= months[i].goal) {
+                            savedData[i].completed = true;
+                        }
+                        break;
+                    }
+                }
+                
+                input.value = '';
+                saveData();
+                renderAll();
+            }
+        }
+
+        function renderAll() {
+            renderMonths();
+            updateProgress();
+        }
+
+        loadData();
+        renderAll();
+    </script>
+</body>
+</html>
